@@ -1,0 +1,39 @@
+{
+  "name": "GLP-1 FAERS Group 4",
+  "dataColors": [
+    "#1F3A5F",
+    "#E8833A",
+    "#2563EB",
+    "#DC2626",
+    "#059669",
+    "#D97706",
+    "#7C3AED",
+    "#6B7280"
+  ],
+  "background": "#FBFBF8",
+  "foreground": "#14213D",
+  "tableAccent": "#1F3A5F",
+  "good": "#2563EB",
+  "neutral": "#9CA3AF",
+  "bad": "#E8833A",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#14213D" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#14213D" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#3F4A5A" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#14213D" }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "show": true, "fontSize": 13, "fontColor": { "solid": { "color": "#14213D" } } }],
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } }, "transparency": 0 }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E5EA" } }, "radius": 8 }]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FBFBF8" } }, "transparency": 0 }]
+      }
+    }
+  }
+}

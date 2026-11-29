@@ -1,0 +1,143 @@
+// GLP-1 Power BI dashboard: every DAX measure (same as in the .pbip). Table: _Measures
+
+Model in use =
+COALESCE (
+    SELECTEDVALUE ( pbi_models[model] ),
+    CALCULATE ( MAX ( pbi_models[model] ), ALL ( pbi_models ), pbi_models[is_best_model] = 1 )
+)
+
+
+Reports =
+VAR _m = [Model in use]
+RETURN CALCULATE ( COUNTROWS ( pbi_predictions ), pbi_models[model] = _m, CROSSFILTER ( pbi_side_effects[primaryid], pbi_reports[primaryid], BOTH ) )
+// format: #,0
+
+Actual % serious =
+VAR _m = [Model in use]
+RETURN CALCULATE ( AVERAGE ( pbi_predictions[y_true] ), pbi_models[model] = _m, CROSSFILTER ( pbi_side_effects[primaryid], pbi_reports[primaryid], BOTH ) )
+// format: 0.0%
+
+Avg predicted risk =
+VAR _m = [Model in use]
+RETURN CALCULATE ( AVERAGE ( pbi_predictions[y_prob] ), pbi_models[model] = _m, CROSSFILTER ( pbi_side_effects[primaryid], pbi_reports[primaryid], BOTH ) )
+// format: 0.0%
+
+Gap (pts) =
+( [Avg predicted risk] - [Actual % serious] ) * 100
+// format: 0.0
+
+% flagged by model =
+VAR _m = [Model in use]
+RETURN CALCULATE ( AVERAGE ( pbi_predictions[y_pred] ), pbi_models[model] = _m, CROSSFILTER ( pbi_side_effects[primaryid], pbi_reports[primaryid], BOTH ) )
+// format: 0.0%
+
+Serious caught =
+CALCULATE ( [Reports], pbi_predictions[result] = "Caught (TP)" )
+// format: #,0
+
+Serious missed =
+CALCULATE ( [Reports], pbi_predictions[result] = "Missed (FN)" )
+// format: #,0
+
+False alarms =
+CALCULATE ( [Reports], pbi_predictions[result] = "False alarm (FP)" )
+// format: #,0
+
+Recall in selection =
+DIVIDE ( [Serious caught], [Serious caught] + [Serious missed] )
+// format: 0.0%
+
+Recall score =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[recall] ), pbi_models[model] = _m )
+// format: 0.00
+
+Precision score =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[precision] ), pbi_models[model] = _m )
+// format: 0.00
+
+F1 score =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[f1] ), pbi_models[model] = _m )
+// format: 0.00
+
+PR-AUC =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[pr_auc] ), pbi_models[model] = _m )
+// format: 0.00
+
+ROC-AUC =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[roc_auc] ), pbi_models[model] = _m )
+// format: 0.00
+
+Threshold used =
+VAR _m = [Model in use]
+RETURN CALCULATE ( MAX ( pbi_metrics[threshold] ), pbi_models[model] = _m )
+// format: 0.000
+
+Importance score =
+VAR _m = [Model in use]
+RETURN CALCULATE ( SUM ( pbi_feature_importance[importance] ), pbi_models[model] = _m )
+// format: 0.000
+
+Importance (top 10) =
+VAR _m = [Model in use]
+VAR _rank = CALCULATE ( MIN ( pbi_feature_importance[rank] ), pbi_models[model] = _m )
+RETURN IF ( _rank <= 10, [Importance score] )
+// format: 0.000
+
+Data source =
+"Model: " & [Model in use] & "  |  " & CALCULATE ( MAX ( pbi_metrics[source] ), ALL ( pbi_metrics ) )
+
+
+Overall % serious =
+CALCULATE ( [Actual % serious], ALL ( pbi_reports ), ALL ( pbi_side_effects ) )
+// format: 0.0%
+
+Drug risk rank =
+RANKX ( ALL ( pbi_reports[drug] ), [Avg predicted risk], , DESC )
+// format: 0
+
+Agreement =
+SWITCH (
+    TRUE (),
+    ISBLANK ( [Reports] ), BLANK (),
+    ABS ( [Gap (pts)] ) <= 2, "Model matches reality",
+    [Gap (pts)] > 2, "Model over-estimates",
+    "Model under-estimates"
+)
+
+
+Page 1 insight =
+VAR _top =
+    MAXX ( TOPN ( 1, VALUES ( pbi_reports[drug] ), [Actual % serious], DESC ), pbi_reports[drug] )
+VAR _low =
+    MAXX ( TOPN ( 1, VALUES ( pbi_reports[drug] ), [Actual % serious], ASC ), pbi_reports[drug] )
+RETURN
+    "Among reported cases, " & _top & " has the highest share of serious reports ("
+        & FORMAT ( CALCULATE ( [Actual % serious], pbi_reports[drug] = _top ), "0.0%" ) & " actual vs "
+        & FORMAT ( CALCULATE ( [Avg predicted risk], pbi_reports[drug] = _top ), "0.0%" ) & " predicted) and "
+        & _low & " the lowest (" & FORMAT ( CALCULATE ( [Actual % serious], pbi_reports[drug] = _low ), "0.0%" )
+        & " vs " & FORMAT ( CALCULATE ( [Avg predicted risk], pbi_reports[drug] = _low ), "0.0%" )
+        & "). Reports, not patients; linked to, not caused by."
+
+
+Page 2 insight =
+VAR _worst =
+    MAXX ( TOPN ( 1, VALUES ( pbi_reports[drug] ), [Recall in selection], ASC ), pbi_reports[drug] )
+RETURN
+    "The model catches " & FORMAT ( [Recall in selection], "0%" ) & " of serious reports in this selection; "
+        & _worst & " has the most misses (" & FORMAT ( CALCULATE ( [Recall in selection], pbi_reports[drug] = _worst ), "0%" )
+        & " caught), so its serious reports need the most manual review."
+
+
+// Calculated column on pbi_predictions
+Risk band =
+SWITCH (
+    TRUE (),
+    pbi_predictions[y_prob] >= pbi_predictions[threshold], "Flagged as serious",
+    pbi_predictions[y_prob] >= pbi_predictions[threshold] / 2, "Watch",
+    "Low risk"
+)
