@@ -196,8 +196,8 @@ elif page == "Model performance":
                    go.Scatter(x=[0, 1], y=[0, 1], name="Perfect", line=dict(color=GREY, dash="dash"))])
     f.update_layout(title="Calibration", xaxis_title="Average risk score", yaxis_title="Share actually serious")
     h.plotly_chart(style(f), width="stretch")
-    note("The model was trained to avoid missing serious reports, so its scores run higher than real probabilities (curve below the diagonal). "
-         "Use the score to rank reports, not as a literal chance of being serious.")
+    note("Scores are adjusted for the class weights, so they read as real chances: the calibration curve follows the diagonal and the average score matches the real serious rate (about 11%). "
+         "Use the score to rank reports for review.")
 
 # ============================================================================
 elif page == "Review triage":
