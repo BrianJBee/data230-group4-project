@@ -1,0 +1,49 @@
+model,column,feature,mean_abs_shap,importance,share_pct
+XGBoost,n_reactions,Number of side effects listed,0.79637355,0.79637355,13.67
+XGBoost,rg_dosing_device_product_use,"Side effect: dosing, device & product use",0.78223866,0.78223866,13.43
+XGBoost,rg_injection_site,Side effect: injection site,0.6891895,0.6891895,11.83
+XGBoost,drug=tirzepatide,Drug: tirzepatide,0.28565106,0.28565106,4.9
+XGBoost,rg_weight_appetite,Side effect: weight & appetite,0.23097879,0.23097879,3.96
+XGBoost,age_group=Unknown,Age: not stated,0.18784525,0.18784525,3.22
+XGBoost,rg_lack_of_effect,Side effect: lack of effect,0.17020455,0.17020455,2.92
+XGBoost,indication_group=Unknown,Taken for: not stated,0.16561165,0.16561165,2.84
+XGBoost,n_other_drugs,Number of other medicines listed,0.1645142,0.1645142,2.82
+XGBoost,reporter_type=Consumer,Reported by: Consumer,0.15187001,0.15187001,2.61
+XGBoost,year,Year received,0.13632126,0.13632126,2.34
+XGBoost,rg_general_tiredness_pain,"Side effect: general (tiredness, pain)",0.13436796,0.13436796,2.31
+XGBoost,rg_pancreas_gallbladder,Side effect: pancreas & gallbladder,0.1303378,0.1303378,2.24
+XGBoost,dose_reported,Dose given in the report,0.12652151,0.12652151,2.17
+XGBoost,drug=semaglutide,Drug: semaglutide,0.120694704,0.120694704,2.07
+XGBoost,reporter_type=Unknown,Reported by: not stated,0.117268234,0.117268234,2.01
+XGBoost,rg_blood_sugar_fluids_kidney,"Side effect: blood sugar, fluids & kidney",0.11128648,0.11128648,1.91
+XGBoost,rg_other,Side effect: other,0.107531056,0.107531056,1.85
+XGBoost,rg_heart_circulation,Side effect: heart & circulation,0.09859288,0.09859288,1.69
+XGBoost,rg_gastrointestinal,Side effect: gastrointestinal,0.097676165,0.097676165,1.68
+XGBoost,rg_skin_hair,Side effect: skin & hair,0.09736284,0.09736284,1.67
+XGBoost,rg_nervous_system,Side effect: nervous system,0.09446565,0.09446565,1.62
+XGBoost,sex=M,Sex: male,0.092550896,0.092550896,1.59
+XGBoost,drug=dulaglutide,Drug: dulaglutide,0.063984714,0.063984714,1.1
+XGBoost,sex=Unknown,Sex: not stated,0.057906188,0.057906188,0.99
+XGBoost,rg_eye,Side effect: eye,0.055890504,0.055890504,0.96
+XGBoost,age_group=18-39,Age: 18-39,0.047594532,0.047594532,0.82
+XGBoost,route_group=Unknown,Given as: not stated,0.047438625,0.047438625,0.81
+XGBoost,reporter_type=Physician,Reported by: Physician,0.046265002,0.046265002,0.79
+XGBoost,indication_group=Diabetes,Taken for: Diabetes,0.043434445,0.043434445,0.75
+XGBoost,age_group=65 and over,Age: 65+,0.04202544,0.04202544,0.72
+XGBoost,rg_mental_health_sleep,Side effect: mental health & sleep,0.034530245,0.034530245,0.59
+XGBoost,rg_muscle_bone_injury,"Side effect: muscle, bone & injury",0.03358711,0.03358711,0.58
+XGBoost,age_group=40-64,Age: 40-64,0.03357439,0.03357439,0.58
+XGBoost,rg_infections_breathing,Side effect: infections & breathing,0.031088674,0.031088674,0.53
+XGBoost,route_group=Injection,Given as: injection,0.027518226,0.027518226,0.47
+XGBoost,reporter_type=Pharmacist,Reported by: Pharmacist,0.027506942,0.027506942,0.47
+XGBoost,indication_group=Weight loss,Taken for: Weight loss,0.021003205,0.021003205,0.36
+XGBoost,indication_group=Other,Taken for: Other,0.020905359,0.020905359,0.36
+XGBoost,rg_allergy,Side effect: allergy,0.01757066,0.01757066,0.3
+XGBoost,drug=liraglutide,Drug: liraglutide,0.015651742,0.015651742,0.27
+XGBoost,sex=F,Sex: female,0.015440255,0.015440255,0.27
+XGBoost,rg_cancer_thyroid,Side effect: cancer & thyroid,0.014840621,0.014840621,0.25
+XGBoost,reporter_type=Lawyer,Reported by: Lawyer,0.01199249,0.01199249,0.21
+XGBoost,reporter_type=Health professional,Reported by: other health professional,0.011388734,0.011388734,0.2
+XGBoost,rg_liver,Side effect: liver,0.0075685875,0.0075685875,0.13
+XGBoost,route_group=Oral,Given as: pill,0.0042409943,0.0042409943,0.07
+XGBoost,age_group=Under 18,Age: Under 18,0.003311628,0.003311628,0.06
