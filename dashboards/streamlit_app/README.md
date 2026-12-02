@@ -21,4 +21,4 @@ streamlit run dashboards/streamlit_app/app.py
 Set `DASH_ML_DIR` to read the three CSVs from another folder.
 
 ## Course requirement
-Streamlit dashboard presented by: <name>. Plotly Dash dashboard: <teammate>.
+Streamlit dashboard presented by: <name>. Streamlit dashboard presented by: Karishma Routhu. Power BI dashboard: Sayli. dashboard: <teammate>.
